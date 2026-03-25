@@ -1,0 +1,676 @@
+/* ============================================
+   RESET Y CONFIGURACIÓN 3D
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #000;
+}
+
+#canvas-3d {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ============================================
+   UI CONTAINER - CAPA SUPERIOR
+   ============================================ */
+#ui-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.pantalla {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.pantalla.activa {
+    display: flex;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* ============================================
+   PANTALLA 1: INICIO
+   ============================================ */
+#pantalla-inicio {
+    background: linear-gradient(180deg, 
+        rgba(255, 182, 193, 0.3) 0%, 
+        rgba(255, 105, 180, 0.5) 50%, 
+        rgba(255, 20, 147, 0.7) 100%
+    );
+    backdrop-filter: blur(10px);
+}
+
+.titulo-3d {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 
+        0 0 20px rgba(255, 20, 147, 0.8),
+        0 0 40px rgba(255, 20, 147, 0.4);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    animation: flotarTitulo 3s ease-in-out infinite;
+}
+
+@keyframes flotarTitulo {
+    0%, 100% { transform: translateY(0) rotateX(0); }
+    50% { transform: translateY(-10px) rotateX(5deg); }
+}
+
+.corazon-interactivo {
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at 30% 30%, #FF69B4, #FF1493);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 
+        0 0 60px rgba(255, 20, 147, 0.6),
+        inset 0 0 30px rgba(255, 255, 255, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: latido3d 1.2s ease-in-out infinite;
+    position: relative;
+}
+
+.corazon-interactivo::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, transparent 50%, rgba(255, 20, 147, 0.3) 100%);
+    animation: pulseAura 2s ease-in-out infinite;
+}
+
+@keyframes pulseAura {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 0; }
+}
+
+.corazon-interactivo:hover {
+    transform: scale(1.15) rotateY(10deg);
+    box-shadow: 
+        0 0 80px rgba(255, 20, 147, 0.8),
+        inset 0 0 40px rgba(255, 255, 255, 0.4);
+}
+
+.corazon-interactivo svg {
+    width: 100px;
+    height: 100px;
+    color: white;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    animation: brilloCorazon 2s ease-in-out infinite;
+}
+
+@keyframes brilloCorazon {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.8)); }
+    50% { filter: drop-shadow(0 0 30px rgba(255,255,255,1)); }
+}
+
+@keyframes latido3d {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+.subtitulo-3d {
+    margin-top: 3rem;
+    color: white;
+    font-size: 1.3rem;
+    opacity: 0.9;
+    font-style: italic;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    animation: fadeInUp 2s ease-out;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 0.9; transform: translateY(0); }
+}
+
+/* ============================================
+   PANTALLA 2: CARTA 3D
+   ============================================ */
+#pantalla-carta {
+    justify-content: flex-end;
+    padding-bottom: 10vh;
+    background: linear-gradient(to top, 
+        rgba(0,0,0,0.5) 0%, 
+        transparent 50%
+    );
+}
+
+#carta-container-3d {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    perspective: 1500px;
+}
+
+/* CARTA ENROLLADA - HIPER REALISTA */
+#carta-enrollada-3d {
+    cursor: pointer;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-style: preserve-3d;
+}
+
+.pergamino-3d {
+    width: 140px;
+    height: 180px;
+    margin: 0 auto;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: flotarCarta 4s ease-in-out infinite;
+}
+
+@keyframes flotarCarta {
+    0%, 100% { transform: translateY(0) rotateY(-5deg); }
+    50% { transform: translateY(-15px) rotateY(5deg); }
+}
+
+.cilindro-carta {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        #6B5B45 0%,
+        #8B7355 5%,
+        #F5E6D3 15%,
+        #FDF5E6 50%,
+        #F5E6D3 85%,
+        #8B7355 95%,
+        #6B5B45 100%
+    );
+    border-radius: 10px;
+    box-shadow: 
+        0 20px 50px rgba(0,0,0,0.5),
+        inset 0 0 30px rgba(139, 115, 85, 0.2),
+        inset 5px 0 10px rgba(0,0,0,0.1),
+        inset -5px 0 10px rgba(0,0,0,0.1);
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* Textura de pergamino */
+.cilindro-carta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(139, 115, 85, 0.03) 2px,
+            rgba(139, 115, 85, 0.03) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(139, 115, 85, 0.02) 2px,
+            rgba(139, 115, 85, 0.02) 4px
+        );
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* Sello de lacre 3D */
+.sello-lacre-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateZ(20px);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at 30% 30%, #DC143C, #8B0000);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 
+        0 8px 20px rgba(0,0,0,0.4),
+        inset -3px -3px 8px rgba(0,0,0,0.3),
+        inset 3px 3px 8px rgba(255,255,255,0.2);
+    animation: brilloSello 3s ease-in-out infinite;
+}
+
+@keyframes brilloSello {
+    0%, 100% { box-shadow: 0 8px 20px rgba(0,0,0,0.4), inset -3px -3px 8px rgba(0,0,0,0.3), inset 3px 3px 8px rgba(255,255,255,0.2); }
+    50% { box-shadow: 0 8px 30px rgba(220, 20, 60, 0.6), inset -3px -3px 8px rgba(0,0,0,0.3), inset 3px 3px 12px rgba(255,255,255,0.4); }
+}
+
+.inicial-3d {
+    color: #FFD700;
+    font-size: 1.8rem;
+    font-weight: bold;
+    font-family: 'Georgia', serif;
+    text-shadow: 
+        1px 1px 2px rgba(0,0,0,0.5),
+        0 0 10px rgba(255, 215, 0, 0.5);
+    transform: translateZ(5px);
+}
+
+/* Cinta rosa 3D */
+.cinta-3d {
+    position: absolute;
+    top: 50%;
+    left: -20%;
+    width: 140%;
+    height: 25px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        #D4A5A5 10%,
+        #E8A0BF 50%,
+        #D4A5A5 90%,
+        transparent 100%
+    );
+    transform: translateY(-50%) translateZ(10px) rotateX(10deg);
+    box-shadow: 
+        0 4px 8px rgba(0,0,0,0.3),
+        inset 0 2px 4px rgba(255,255,255,0.3);
+    border-radius: 3px;
+}
+
+.instruccion-3d {
+    text-align: center;
+    color: white;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    opacity: 0.8;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    animation: pulseTexto 2s ease-in-out infinite;
+}
+
+@keyframes pulseTexto {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Animación de apertura */
+.abriendo {
+    animation: abrirCarta3d 1.5s forwards !important;
+}
+
+@keyframes abrirCarta3d {
+    0% { transform: scale(1) rotateY(0); }
+    50% { transform: scale(1.2) rotateY(180deg); }
+    100% { 
+        transform: scale(0) rotateY(360deg); 
+        opacity: 0;
+    }
+}
+
+/* CARTA ABIERTA */
+#carta-abierta-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90vw;
+    max-width: 650px;
+    max-height: 80vh;
+    animation: aparecerCarta 1s ease-out;
+}
+
+@keyframes aparecerCarta {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3) rotateX(90deg);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotateX(0);
+    }
+}
+
+.pergamino-desplegado {
+    background: 
+        linear-gradient(135deg, #FDF5E6 0%, #F5E6D3 100%);
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: 
+        0 30px 80px rgba(0,0,0,0.6),
+        inset 0 0 100px rgba(139, 115, 85, 0.1);
+    position: relative;
+    overflow-y: auto;
+    max-height: 70vh;
+    border: 2px solid #D4C4B0;
+    transform-style: preserve-3d;
+}
+
+/* Borde decorativo */
+.pergamino-desplegado::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    border: 3px double #D4A5A5;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Textura de papel antiguo */
+.textura-pergamino {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 1px,
+            rgba(139, 115, 85, 0.015) 1px,
+            rgba(139, 115, 85, 0.015) 2px
+        ),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.contenido-carta-3d {
+    position: relative;
+    z-index: 1;
+    color: #4A3A3A;
+    line-height: 1.9;
+}
+
+.saludo-3d {
+    font-size: 2.2rem;
+    color: #B5838D;
+    text-align: center;
+    margin-bottom: 35px;
+    font-family: 'Brush Script MT', 'Georgia', cursive;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    transform: translateZ(20px);
+}
+
+.parrafo-3d {
+    margin-bottom: 25px;
+    font-size: 1.15rem;
+    text-align: justify;
+    text-indent: 40px;
+    color: #5A4A4A;
+    font-style: italic;
+    position: relative;
+}
+
+.parrafo-3d::first-letter {
+    font-size: 1.4em;
+    color: #B5838D;
+    font-weight: bold;
+}
+
+.cierre-3d {
+    margin-top: 50px;
+    text-align: center;
+    padding-top: 30px;
+    border-top: 3px solid #E8A0BF;
+    position: relative;
+}
+
+.cierre-3d::before {
+    content: '❦';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #F5E6D3;
+    padding: 0 20px;
+    color: #E8A0BF;
+    font-size: 1.5rem;
+}
+
+.frase-final-3d {
+    font-size: 1.4rem;
+    color: #B5838D;
+    font-weight: bold;
+    font-style: italic;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    position: relative;
+    padding: 0 20px;
+}
+
+.frase-final-3d::before,
+.frase-final-3d::after {
+    content: '"';
+    font-size: 2rem;
+    color: #E8A0BF;
+    position: absolute;
+    opacity: 0.6;
+}
+
+.frase-final-3d::before {
+    top: -10px;
+    left: -10px;
+}
+
+.frase-final-3d::after {
+    bottom: -20px;
+    right: -10px;
+}
+
+.firma-3d {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 1.5rem;
+    color: #B5838D;
+    margin-top: 20px;
+}
+
+.indicacion-3d {
+    margin-top: 40px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(232, 160, 191, 0.2) 0%, rgba(212, 165, 165, 0.3) 100%);
+    border-radius: 15px;
+    border: 2px dashed #E8A0BF;
+    animation: pulseIndicacion3d 2s ease-in-out infinite;
+    transform: translateZ(10px);
+}
+
+@keyframes pulseIndicacion3d {
+    0%, 100% { 
+        transform: translateZ(10px) scale(1); 
+        box-shadow: 0 5px 15px rgba(232, 160, 191, 0.3);
+    }
+    50% { 
+        transform: translateZ(20px) scale(1.03); 
+        box-shadow: 0 8px 25px rgba(232, 160, 191, 0.5);
+    }
+}
+
+.indicacion-3d p {
+    color: #B5838D;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.flecha-3d {
+    font-size: 2.5rem;
+    color: #E8A0BF;
+    animation: bounceUp3d 1s ease-in-out infinite;
+    text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+@keyframes bounceUp3d {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ============================================
+   PANTALLA 3: BOTÓN TOCAME
+   ============================================ */
+#pantalla-tocame {
+    background: transparent;
+}
+
+.boton-magico-3d {
+    position: relative;
+    padding: 25px 60px;
+    font-size: 1.6rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    letter-spacing: 3px;
+    transform-style: preserve-3d;
+    animation: flotarBoton 3s ease-in-out infinite;
+}
+
+@keyframes flotarBoton {
+    0%, 100% { transform: translateY(0) rotateX(0); }
+    50% { transform: translateY(-10px) rotateX(5deg); }
+}
+
+.brillo-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, 
+        rgba(255, 20, 147, 0.8) 0%, 
+        rgba(255, 105, 180, 0.9) 50%,
+        rgba(255, 20, 147, 0.8) 100%
+    );
+    border-radius: 50px;
+    box-shadow: 
+        0 0 60px rgba(255, 20, 147, 0.6),
+        0 0 100px rgba(255, 20, 147, 0.4),
+        inset 0 0 30px rgba(255, 255, 255, 0.3);
+    animation: glow3d 2s ease-in-out infinite;
+    transform: translateZ(-10px);
+}
+
+@keyframes glow3d {
+    0%, 100% { 
+        box-shadow: 0 0 60px rgba(255, 20, 147, 0.6), 0 0 100px rgba(255, 20, 147, 0.4);
+        filter: brightness(1);
+    }
+    50% { 
+        box-shadow: 0 0 80px rgba(255, 20, 147, 0.8), 0 0 140px rgba(255, 20, 147, 0.6);
+        filter: brightness(1.2);
+    }
+}
+
+.texto-btn {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.boton-magico-3d:hover .brillo-btn {
+    animation: glowIntenso 0.5s ease-in-out infinite;
+    transform: translateZ(-5px) scale(1.05);
+}
+
+@keyframes glowIntenso {
+    0%, 100% { filter: brightness(1.3) hue-rotate(0deg); }
+    50% { filter: brightness(1.6) hue-rotate(20deg); }
+}
+
+/* ============================================
+   PANTALLA 4: FINAL
+   ============================================ */
+#pantalla-final {
+    background: transparent;
+    pointer-events: none;
+}
+
+.texto-amor-3d {
+    font-size: 8rem;
+    color: white;
+    font-family: 'Brush Script MT', cursive;
+    text-shadow: 
+        0 0 30px rgba(255, 20, 147, 0.9),
+        0 0 60px rgba(255, 20, 147, 0.7),
+        0 0 90px rgba(255, 20, 147, 0.5),
+        0 0 120px rgba(255, 105, 180, 0.4);
+    animation: brilloFinal 2s ease-in-out infinite;
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.texto-amor-3d.visible {
+    animation: aparecerFinal 2s ease-out forwards, brilloFinal 2s ease-in-out infinite 2s;
+}
+
+@keyframes aparecerFinal {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes brilloFinal {
+    0%, 100% { 
+        text-shadow: 
+            0 0 30px rgba(255, 20, 147, 0.9),
+            0 0 60px rgba(255, 20, 147, 0.7),
+            0 0 90px rgba(255, 20, 147, 0.5);
+        filter: brightness(1);
+    }
+    50% { 
+        text-shadow: 
+            0 0 50px rgba(255, 20, 147, 1),
+            0 0 100px rgba(255, 20, 147, 0.9),
+            0 0 150px rgba(255, 105, 180, 0.7),
+            0 0 200px rgba(255, 182, 193, 0.5);
+        filter: brightness(1.3);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .titulo-3d { font-size: 2.5rem; }
+    .corazon-interactivo { width: 140px; height: 140px; }
+    .corazon-interactivo svg { width: 80px; height: 80px; }
+    .pergamino-desplegado { padding: 30px; }
+    .saludo-3d { font-size: 1.6rem; }
+    .parrafo-3d { font-size: 1rem; text-indent: 20px; }
+    .frase-final-3d { font-size: 1.1rem; }
+    .texto-amor-3d { font-size: 4rem; }
+    .cilindro-carta { width: 120px; height: 160px; }
+}

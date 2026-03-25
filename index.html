@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Tikita 💕</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Three.js y addons -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <!-- UI Overlay -->
+    <div id="ui-container">
+        
+        <!-- PANTALLA 1: INICIO -->
+        <div id="pantalla-inicio" class="pantalla activa">
+            <h1 class="titulo-3d">Toca el corazón</h1>
+            <div id="corazon-btn" class="corazon-interactivo">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <p class="subtitulo-3d">Un mundo mágico te espera...</p>
+        </div>
+
+        <!-- PANTALLA 2: CARTA (aparece sobre el 3D) -->
+        <div id="pantalla-carta" class="pantalla">
+            <div id="carta-container-3d">
+                <div id="carta-enrollada-3d">
+                    <div class="pergamino-3d">
+                        <div class="cilindro-carta"></div>
+                        <div class="sello-lacre-3d">
+                            <span class="inicial-3d">T</span>
+                        </div>
+                        <div class="cinta-3d"></div>
+                    </div>
+                    <p class="instruccion-3d">Toca para abrir</p>
+                </div>
+
+                <div id="carta-abierta-3d" class="oculto">
+                    <div class="pergamino-desplegado">
+                        <div class="textura-pergamino"></div>
+                        <div class="contenido-carta-3d">
+                            <h2 class="saludo-3d">Para mi Tikita preciosa 💕</h2>
+                            
+                            <p class="parrafo-3d">
+                                Mi amol, mi niña tikita no sabes cuanto tiamo
+                            </p>
+                            
+                            <p class="parrafo-3d">
+                                Desde que llegaste a mi vida, todo se volvió más bonito, 
+                                más colorido, más mágico. Eres mi tulián favorito en este 
+                                jardín llamado mundo, el más hermoso de todos.
+                            </p>
+                            
+                            <p class="parrafo-3d">
+                                Tiamo con todo mi corazoncito, con cada latido, 
+                                con cada pensamiento. Eres mi tesoro más preciado, 
+                                mi aventura favorita, mi final feliz.
+                            </p>
+                            
+                            <p class="parrafo-3d">
+                                Prometo cuidarte, hacerte reír, ser tu compañero 
+                                en cada momento, bueno y no tan bueno. Porque a tu lado, 
+                                hasta la lluvia es romántica.
+                            </p>
+
+                            <div class="cierre-3d">
+                                <p class="frase-final-3d">
+                                    "Quiero que nuestro amol sea más grnde que todo el universo junto"
+                                </p>
+                                <p class="firma-3d">Con todo mi amol,<br>Tu tontito enamorado 💕</p>
+                            </div>
+
+                            <div class="indicacion-3d">
+                                <p>"Sube la pantalla para arriba"</p>
+                                <div class="flecha-3d">↑</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANTALLA 3: BOTÓN TOCAME -->
+        <div id="pantalla-tocame" class="pantalla">
+            <button id="btn-tocame-3d" class="boton-magico-3d">
+                <span class="brillo-btn"></span>
+                <span class="texto-btn">✨ Tócame ✨</span>
+            </button>
+        </div>
+
+        <!-- PANTALLA 4: MENSAJE FINAL -->
+        <div id="pantalla-final" class="pantalla">
+            <h1 id="texto-final-3d" class="texto-amor-3d">Te Amo</h1>
+        </div>
+
+    </div>
+
+    <!-- Canvas 3D -->
+    <canvas id="canvas-3d"></canvas>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
